@@ -180,6 +180,8 @@ const MODULES = {
       {k:'organizer',label:'Organizer',type:'text'},{k:'fabricator',label:'Fabricator',type:'text'},
       {k:'payment',label:'Payment',type:'select',opts:['Fully Paid','Advance Paid','Advance Pending','To Confirm']},
       {k:'status',label:'Status',type:'select'},
+      {k:'products',label:'Display products (one per line)',type:'textarea',full:true},
+      {k:'material',label:'Marketing material (one per line)',type:'textarea',full:true},
       {k:'notes',label:'Notes',type:'textarea',full:true}
     ]},
   hoardings: { label:'Hoardings', one:'hoarding', title:'dealer',
@@ -341,7 +343,7 @@ function row(m,x){
     const n=daysTo(x.start),endN=daysTo(x.end||x.start);
     const cd=x.status==='Cancelled'||!x.start||endN<0?'':n<=0?`<span class="countdown">Live<small>now</small></span>`:`<span class="countdown">${n}<small>days</small></span>`;
     const ck=M.checks.map(c=>`<i class="${x.checks&&x.checks[c]?'on':''}" title="${c}"></i>`).join('');
-    meta=[x.city?`<span><b>${esc(x.city)}</b></span>`:x.state?`<span><b>${esc(x.state)}</b></span>`:'',x.start?`<span>${fmt(x.start)}${x.end&&x.end!==x.start?' – '+fmt(x.end):''} ${x.start.slice(0,4)}</span>`:'<span>Dates TBD</span>',x.stall?`<span>Stall ${esc(x.stall)}</span>`:'',x.sqm?`<span>${x.sqm} sqm</span>`:'',x.payment&&x.payment!=='Fully Paid'?`<span class="${x.payment==='Advance Pending'?'late':'soon'}">${esc(x.payment)}</span>`:''];
+    meta=[x.city?`<span><b>${esc(x.city)}</b></span>`:x.state?`<span><b>${esc(x.state)}</b></span>`:'',x.start?`<span>${fmt(x.start)}${x.end&&x.end!==x.start?' – '+fmt(x.end):''} ${x.start.slice(0,4)}</span>`:'<span>Dates TBD</span>',x.stall?`<span>Stall ${esc(x.stall)}</span>`:'',x.sqm?`<span>${x.sqm} sqm</span>`:'',x.products?`<span>${x.products.split('\n').filter(Boolean).length} products</span>`:'',x.payment&&x.payment!=='Fully Paid'?`<span class="${x.payment==='Advance Pending'?'late':'soon'}">${esc(x.payment)}</span>`:''];
     tail=`<div style="display:flex;gap:.8rem;align-items:center">${cd}${sel}</div>`;
     return`<div class="item ${x.status==='Cancelled'?'done':''}" data-edit="${x.id}" data-m="${m}">${lead}<div><div class="t">${esc(x.name)}</div><div class="meta">${meta.join('')}</div><div class="pbar" aria-label="Checklist">${ck}</div></div>${tail}</div>`;
   }else if(m==='hoardings'){
